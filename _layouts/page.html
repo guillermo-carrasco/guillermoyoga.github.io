@@ -8,7 +8,7 @@ layout: default
   {% assign hero_avif = page.background | replace: '.jpg', '.avif' %}
 {% endif %}
 
-<header class="{{ hero_classes }}" {% if page.background %}style="--hero-image-fallback: url('{{ page.background | relative_url }}'); --hero-image-modern: image-set(url('{{ hero_avif | relative_url }}') type('image/avif'), url('{{ page.background | relative_url }}') type('image/jpeg'));"{% endif %}>
+<header class="{{ hero_classes }}" {% if page.background %}style="--hero-image-fallback: url('{{ page.background | relative_url }}'); --hero-image-modern: image-set(url('{{ hero_avif | relative_url }}') type('image/avif'), url('{{ page.background | relative_url }}') type('image/jpeg'));{% if page.background_position %} --hero-position: {{ page.background_position | escape }};{% endif %}"{% endif %}>
   <div class="page-hero__inner">
     <span class="page-hero__eyebrow">{{ page.eyebrow | default: site.title | escape }}</span>
     <h1 class="page-hero__title">{{ page.title | escape }}</h1>
